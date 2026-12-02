@@ -8,8 +8,8 @@ from ultralytics import YOLO
 def compute_iou(box1, box2):
     ix1 = max(box1[0],box2[0])
     iy1 = max(box1[1],box2[1])
-    ix2 = max(box1[2],box2[2])
-    iy2 = max(box1[3],box2[3])
+    ix2 = min(box1[2],box2[2])
+    iy2 = min(box1[3],box2[3])
     inter = max(0, ix2 - ix1) * max(0, iy2 - iy1)
 
     x1,y1,x2,y2 = box1
@@ -77,7 +77,7 @@ if __name__ == "__main__":
     with open(roi_file, "r") as f:
         roi_data = json.load(f)
 
-    model = YOLO("yolov8n.pt")
+    model = YOLO("models/yolov8n.pt")
     model.to("cuda")
 
     black_patch = np.zeros((32, 32, 3), dtype=np.uint8)

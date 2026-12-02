@@ -41,8 +41,8 @@ for i, image in enumerate(sorted(raw_data.glob("*.jpg"))):
 
 #___________________________________
 
-det_model = YOLO("yolov8n.pt")
-pose_model = YOLO("yolov8n-pose.pt")
+det_model = YOLO("models/yolov8n.pt")
+pose_model = YOLO("models/yolov8n-pose.pt")
 det_model.to("cuda")
 pose_model.to("cuda")
 roi_data ={}
